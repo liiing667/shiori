@@ -120,7 +120,11 @@ const (
 
 // DBGetBookmarksOptions is options for fetching bookmarks from database.
 type DBGetBookmarksOptions struct {
-	IDs          []int
+	IDs []int
+	// AfterID, when greater than zero, restricts results to bookmarks whose id
+	// is strictly larger than AfterID. Combined with id ordering and Limit it
+	// provides memory-bounded keyset pagination over a stable primary key.
+	AfterID      int
 	Tags         []string
 	ExcludedTags []string
 	Keyword      string

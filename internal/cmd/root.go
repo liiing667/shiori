@@ -39,6 +39,7 @@ func ShioriCmd() *cobra.Command {
 		openCmd(),
 		importCmd(),
 		exportCmd(),
+		migrateCmd(),
 		pocketCmd(),
 		serveCmd(),
 		checkCmd(),

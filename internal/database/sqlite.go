@@ -416,6 +416,12 @@ func (db *SQLiteDatabase) GetBookmarks(ctx context.Context, opts model.DBGetBook
 		args = append(args, opts.IDs)
 	}
 
+	// Add keyset pagination predicate (b.id > AfterID)
+	if opts.AfterID > 0 {
+		query += ` AND b.id > ?`
+		args = append(args, opts.AfterID)
+	}
+
 	// Add where clause for search keyword
 	if opts.Keyword != "" {
 		query += ` AND (b.url LIKE '%' || ? || '%' OR b.excerpt LIKE '%' || ? || '%' OR b.id IN (

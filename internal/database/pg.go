@@ -309,6 +309,12 @@ func (db *PGDatabase) GetBookmarks(ctx context.Context, opts model.DBGetBookmark
 		arg["ids"] = opts.IDs
 	}
 
+	// Add keyset pagination predicate (id > AfterID)
+	if opts.AfterID > 0 {
+		query += ` AND id > :after_id`
+		arg["after_id"] = opts.AfterID
+	}
+
 	// Add where clause for search keyword
 	if opts.Keyword != "" {
 		query += ` AND (
